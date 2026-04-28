@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para mi niña favorita ❤️</title>
+    <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/833/833472.png">
+    <style>
+        body { margin: 0; overflow: hidden; font-family: 'Verdana', sans-serif; background: #fff0f3; text-align: center; color: #d63384; }
+        #game-container { position: relative; width: 100vw; height: 100vh; }
+        .heart { position: absolute; font-size: 45px; cursor: pointer; filter: drop-shadow(0 0 5px rgba(255,105,180,0.5)); transition: transform 0.2s; user-select: none; }
+        .heart:hover { transform: scale(1.2); }
+        #ui { position: fixed; top: 20px; width: 100%; z-index: 10; pointer-events: none; }
+        .reason-box { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); 
+                      background: white; padding: 25px; border-radius: 20px; border: 3px solid #ff4d6d;
+                      box-shadow: 0 10px 30px rgba(0,0,0,0.1); z-index: 20; width: 80%; max-width: 400px; }
+        button { background: #ff4d6d; color: white; border: none; padding: 12px 25px; border-radius: 10px; cursor: pointer; font-size: 16px; margin-top: 15px; font-weight: bold; }
+        h1 { font-size: 24px; text-shadow: 2px 2px white; }
+    </style>
+</head>
+<body>
+
+    <div id="ui">
+        <h1>¡Atrapa un corazón! ❤️</h1>
+        <p>Cada uno tiene un mensaje para ti</p>
+    </div>
+    
+    <div id="game-container"></div>
+
+    <div id="reason-box" class="reason-box">
+        <h3 id="reason-text"></h3>
+        <p>✨ Te amo muchísimo ✨</p>
+        <button onclick="closeBox()">Atrapar otro</button>
+    </div>
+
+    <script>
+        // --- PUEDES EDITAR O AGREGAR MÁS FRASES AQUÍ ---
+        const razones = [
+            "Por cómo me haces reír siempre.",
+            "Por tu sonrisa que ilumina todo mi día.",
+            "Por ser mi mayor apoyo en todo momento.",
+            "Por la forma tan única en que ves el mundo.",
+            "Porque simplemente eres tú y eso es perfecto.",
+            "Por cada pequeño momento que pasamos juntos.",
+            "Por tus abrazos que hacen que todo esté bien.",
+            "Por ser mi persona favorita en el universo.",
+            "Por tu inteligencia y lo mucho que te esfuerzas.",
+            "Porque te ves hermosa incluso cuando acabas de despertar.",
+            "Por la paz que me das con solo hablarme.",
+            "Por creer en mí más que nadie."
+        ];
+
+        const container = document.getElementById('game-container');
+        const reasonBox = document.getElementById('reason-box');
+        const reasonText = document.getElementById('reason-text');
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '❤️';
+            
+            // Posición aleatoria dentro de la pantalla
+            const x = Math.random() * (window.innerWidth - 70);
+            const y = Math.random() * (window.innerHeight - 150) + 80;
+            
+            heart.style.left = x + 'px';
+            heart.style.top = y + 'px';
+
+            heart.onclick = () => {
+                const randomReason = razones[Math.floor(Math.random() * razones.length)];
+                reasonText.innerText = randomReason;
+                reasonBox.style.display = 'block';
+                heart.remove();
+            };
+
+            container.appendChild(heart);
+        }
+
+        function closeBox() {
+            reasonBox.style.display = 'none';
+            createHeart
